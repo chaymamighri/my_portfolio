@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { motion, useReducedMotion } from "motion/react";
 import Button from "../components/Button";
+import FallingStars from "../components/FallingStars";
 
 const technologies = [
   "React.js",
@@ -131,6 +132,8 @@ export default function Hero() {
             bg-[radial-gradient(circle_at_50%_0%,rgba(16,185,129,0.06),transparent_55%)]
             dark:bg-[radial-gradient(circle_at_50%_0%,rgba(16,185,129,0.08),transparent_55%)]"
         />
+
+        <FallingStars />
       </div>
 
       {/* Main container */}

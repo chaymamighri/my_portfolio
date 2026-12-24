@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { BriefcaseBusiness, CalendarDays } from "lucide-react";
 import SectionTitle from "../components/SectionTitle";
+import FallingStars from "../components/FallingStars";
 
 const experiences = [
   {
@@ -29,6 +30,14 @@ export default function Experience() {
       id="experience"
       className="section-padding relative isolate overflow-hidden bg-white dark:bg-slate-950"
     >
+
+      {/* Étoiles en arrière-plan */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <FallingStars />
+      </div>
       {/* Background accents */}
       <div
         aria-hidden="true"

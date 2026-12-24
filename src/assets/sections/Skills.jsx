@@ -9,36 +9,44 @@ import {
   Repeat,
 } from "lucide-react";
 
+// Logos officiels (paquet devicon)
+import reactLogo from "devicon/icons/react/react-original.svg";
+import typescriptLogo from "devicon/icons/typescript/typescript-original.svg";
+import javascriptLogo from "devicon/icons/javascript/javascript-original.svg";
+import viteLogo from "devicon/icons/vitejs/vitejs-original.svg";
+import reactRouterLogo from "devicon/icons/reactrouter/reactrouter-original.svg";
+import htmlLogo from "devicon/icons/html5/html5-original.svg";
+import cssLogo from "devicon/icons/css3/css3-original.svg";
+import tailwindLogo from "devicon/icons/tailwindcss/tailwindcss-original.svg";
+import bootstrapLogo from "devicon/icons/bootstrap/bootstrap-original.svg";
+import javaLogo from "devicon/icons/java/java-original.svg";
+import hibernateLogo from "devicon/icons/hibernate/hibernate-original.svg";
+import nodeLogo from "devicon/icons/nodejs/nodejs-original.svg";
+import expressLogo from "devicon/icons/express/express-original.svg";
+import postgresLogo from "devicon/icons/postgresql/postgresql-original.svg";
+import mongoLogo from "devicon/icons/mongodb/mongodb-original.svg";
+import flutterLogo from "devicon/icons/flutter/flutter-original.svg";
+import dartLogo from "devicon/icons/dart/dart-original.svg";
+import vscodeLogo from "devicon/icons/vscode/vscode-original.svg";
+import intellijLogo from "devicon/icons/intellij/intellij-original.svg";
+import gitLogo from "devicon/icons/git/git-original.svg";
+import githubLogo from "devicon/icons/github/github-original.svg";
+import postmanLogo from "devicon/icons/postman/postman-original.svg";
+import androidStudioLogo from "devicon/icons/androidstudio/androidstudio-original.svg";
+import npmLogo from "devicon/icons/npm/npm-original.svg";
+import mavenLogo from "devicon/icons/maven/maven-original.svg";
+
+// Logos de marque absents de devicon
 import {
-  SiReact,
-  SiJavascript,
-  SiTypescript,
-  SiVite,
-  SiReactrouter,
-  SiTailwindcss,
   SiSpringboot,
-  SiSpring,
   SiSpringsecurity,
-  SiHibernate,
-  SiNodedotjs,
-  SiExpress,
+  SiSpring,
   SiJsonwebtokens,
-  SiPostgresql,
-  SiMongodb,
-  SiFlutter,
-  SiDart,
-  SiGit,
-  SiGithub,
-  SiPostman,
-  SiAndroidstudio,
-  SiNpm,
-  SiApachemaven,
-  SiIntellijidea,
 } from "react-icons/si";
-import { FaJava, FaHtml5, FaCss3Alt, FaDatabase } from "react-icons/fa";
-import { VscVscode } from "react-icons/vsc";
+import { FaDatabase } from "react-icons/fa";
 
 import SectionTitle from "../components/SectionTitle";
+import FallingStars from "../components/FallingStars";
 
 const skillGroups = [
   {
@@ -46,18 +54,15 @@ const skillGroups = [
     subtitle: "Building modern interfaces",
     icon: Layers3,
     skills: [
-      { name: "React.js", icon: SiReact, color: "text-[#61DAFB]" },
-      { name: "TypeScript", icon: SiTypescript, color: "text-[#3178C6]" },
-      { name: "JavaScript", icon: SiJavascript, color: "text-[#F7DF1E]" },
-      { name: "Vite", icon: SiVite, color: "text-[#646CFF]" },
-      {
-        name: "React Router",
-        icon: SiReactrouter,
-        color: "text-[#CA4245]",
-      },
-      { name: "HTML5", icon: FaHtml5, color: "text-[#E34F26]" },
-      { name: "CSS3", icon: FaCss3Alt, color: "text-[#1572B6]" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-[#06B6D4]" },
+      { name: "React.js", logo: reactLogo },
+      { name: "TypeScript", logo: typescriptLogo },
+      { name: "JavaScript", logo: javascriptLogo },
+      { name: "Vite", logo: viteLogo },
+      { name: "React Router", logo: reactRouterLogo },
+      { name: "HTML5", logo: htmlLogo },
+      { name: "CSS3", logo: cssLogo },
+      { name: "Tailwind CSS", logo: tailwindLogo },
+      { name: "Bootstrap", logo: bootstrapLogo },
     ],
   },
   {
@@ -65,7 +70,7 @@ const skillGroups = [
     subtitle: "Building reliable APIs",
     icon: Code2,
     skills: [
-      { name: "Java", icon: FaJava, color: "text-[#E76F00]" },
+      { name: "Java", logo: javaLogo },
       { name: "Spring Boot", icon: SiSpringboot, color: "text-[#6DB33F]" },
       {
         name: "Spring Security",
@@ -77,13 +82,9 @@ const skillGroups = [
         icon: SiSpring,
         color: "text-[#6DB33F]",
       },
-      { name: "Hibernate", icon: SiHibernate, color: "text-[#59666C]" },
-      { name: "Node.js", icon: SiNodedotjs, color: "text-[#339933]" },
-      {
-        name: "Express.js",
-        icon: SiExpress,
-        color: "text-slate-800 dark:text-slate-200",
-      },
+      { name: "Hibernate", logo: hibernateLogo },
+      { name: "Node.js", logo: nodeLogo },
+      { name: "Express.js", logo: expressLogo, className: "dark:invert" },
       { name: "REST API", icon: Send, color: "text-violet-500" },
       {
         name: "JWT",
@@ -97,8 +98,8 @@ const skillGroups = [
     subtitle: "Managing application data",
     icon: Database,
     skills: [
-      { name: "PostgreSQL", icon: SiPostgresql, color: "text-[#4169E1]" },
-      { name: "MongoDB", icon: SiMongodb, color: "text-[#47A248]" },
+      { name: "PostgreSQL", logo: postgresLogo },
+      { name: "MongoDB", logo: mongoLogo },
       { name: "SQL", icon: FaDatabase, color: "text-indigo-500" },
     ],
   },
@@ -107,8 +108,8 @@ const skillGroups = [
     subtitle: "Building cross-platform applications",
     icon: Smartphone,
     skills: [
-      { name: "Flutter", icon: SiFlutter, color: "text-[#02569B]" },
-      { name: "Dart", icon: SiDart, color: "text-[#0175C2]" },
+      { name: "Flutter", logo: flutterLogo },
+      { name: "Dart", logo: dartLogo },
     ],
   },
   {
@@ -116,26 +117,14 @@ const skillGroups = [
     subtitle: "Tools and practices for an efficient workflow",
     icon: Wrench,
     skills: [
-      { name: "VS Code", icon: VscVscode, color: "text-[#007ACC]" },
-      {
-        name: "IntelliJ IDEA",
-        icon: SiIntellijidea,
-        color: "text-slate-800 dark:text-slate-200",
-      },
-      { name: "Git", icon: SiGit, color: "text-[#F05032]" },
-      {
-        name: "GitHub",
-        icon: SiGithub,
-        color: "text-slate-800 dark:text-white",
-      },
-      { name: "Postman", icon: SiPostman, color: "text-[#FF6C37]" },
-      {
-        name: "Android Studio",
-        icon: SiAndroidstudio,
-        color: "text-[#3DDC84]",
-      },
-      { name: "npm", icon: SiNpm, color: "text-[#CB3837]" },
-      { name: "Maven", icon: SiApachemaven, color: "text-[#C71A36]" },
+      { name: "VS Code", logo: vscodeLogo },
+      { name: "IntelliJ IDEA", logo: intellijLogo },
+      { name: "Android Studio", logo: androidStudioLogo },
+      { name: "Git", logo: gitLogo },
+      { name: "GitHub", logo: githubLogo, className: "dark:invert" },
+      { name: "Postman", logo: postmanLogo },
+      { name: "npm", logo: npmLogo },
+      { name: "Maven", logo: mavenLogo },
       { name: "Agile / Scrum", icon: Repeat, color: "text-emerald-500" },
     ],
   },
@@ -171,6 +160,7 @@ export default function Skills() {
       >
         <div className="absolute -right-32 top-20 h-72 w-72 rounded-full bg-emerald-300/10 blur-3xl dark:bg-emerald-500/5" />
         <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-teal-300/10 blur-3xl dark:bg-teal-500/5" />
+        <FallingStars />
       </div>
 
       <div className="container-custom">
@@ -310,11 +300,22 @@ export default function Skills() {
                               }
                               transition={{ duration: 0.18 }}
                             >
-                              <SkillIcon
-                                size={26}
-                                aria-hidden="true"
-                                className={skill.color}
-                              />
+                              {skill.logo ? (
+                                <img
+                                  src={skill.logo}
+                                  alt=""
+                                  width={28}
+                                  height={28}
+                                  loading="lazy"
+                                  className={`h-7 w-7 object-contain ${skill.className ?? ""}`}
+                                />
+                              ) : (
+                                <SkillIcon
+                                  size={28}
+                                  aria-hidden="true"
+                                  className={skill.color}
+                                />
+                              )}
                             </motion.div>
 
                             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 sm:text-sm">

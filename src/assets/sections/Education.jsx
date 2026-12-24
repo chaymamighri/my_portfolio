@@ -1,6 +1,7 @@
 import { GraduationCap, CalendarDays, BookOpen } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import SectionTitle from "../components/SectionTitle";
+import FallingStars from "../components/FallingStars";
 
 const education = [
   {
@@ -49,9 +50,17 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="section-padding relative overflow-hidden
+      className="section-padding relative isolate overflow-hidden
         bg-slate-50/70 dark:bg-slate-950"
     >
+
+      {/* Étoiles en arrière-plan */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <FallingStars />
+      </div>
       {/* Background accents */}
       <div
         aria-hidden="true"

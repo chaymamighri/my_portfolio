@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import SectionTitle from "../components/SectionTitle";
+import FallingStars from "../components/FallingStars";
 
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
@@ -42,6 +43,14 @@ export default function Contact() {
         bg-white py-16 dark:bg-slate-950
         sm:py-20 lg:py-24"
     >
+
+      {/* Étoiles en arrière-plan */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <FallingStars />
+      </div>
       {/* Background accents */}
       <div
         aria-hidden="true"
