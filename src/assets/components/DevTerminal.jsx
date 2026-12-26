@@ -6,7 +6,7 @@ const commands = [
   { cmd: "git status", output: "✅ Available for work\nOpen to: full-time · freelance\nMode: remote · hybrid · on-site" },
   { cmd: "git add .", output: "📦 Skills and motivation staged" },
   {
-    cmd: 'git commit -m "Keep learning, keep building"',
+    cmd: 'git commit -m "Ready for new challenges, keep learning, keep growing."',
     output: "✨ 1 new goal committed",
   },
   { cmd: "git push", output: "🚀Pushed with full energy!" },
