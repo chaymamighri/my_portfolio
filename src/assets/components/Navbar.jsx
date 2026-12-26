@@ -19,6 +19,7 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showPhoto, setShowPhoto] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
 
@@ -53,7 +54,7 @@ export default function Navbar() {
       {
         rootMargin: "-20% 0px -65% 0px",
         threshold: [0, 0.1, 0.25, 0.5],
-      }
+      },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -171,50 +172,84 @@ export default function Navbar() {
       <div className="container-custom">
         <div className="flex h-20 items-center justify-between gap-2 sm:gap-3">
           {/* Personal brand logo */}
-          <button
-            type="button"
-            onClick={() => handleNavigation("home")}
-            aria-label="Go to home section"
-            className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
-          >
-            {/* Custom CM monogram */}
-            <span
-              aria-hidden="true"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-700/20 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 shadow-sm transition-all duration-300 group-hover:border-emerald-400/60 group-hover:shadow-md group-hover:shadow-emerald-500/10"
+          <div className="flex shrink-0 items-center gap-2.5">
+            {/* Pièce : logo d'un côté, photo de l'autre */}
+            <button
+              type="button"
+              onClick={() => setShowPhoto((value) => !value)}
+              aria-label="Flip logo to show my photo"
+              aria-pressed={showPhoto}
+              className="h-11 w-11 shrink-0 cursor-pointer rounded-full [perspective:600px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
             >
-              <svg viewBox="0 0 40 40" className="h-9 w-9" fill="none">
-                {/* C */}
-                <path
-                  d="M25.5 10.5 A12 12 0 1 0 25.5 29.5"
-                  stroke="#5EEAD4"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                />
-                {/* M */}
-                <path
-                  d="M15 27 V17 L21 23 L27 17 V27"
-                  stroke="white"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
+              <motion.span
+                className="relative block h-full w-full [transform-style:preserve-3d]"
+                initial={false}
+                animate={{ rotateY: showPhoto ? 180 : 0 }}
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.1 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.7,
+                  ease: "easeInOut",
+                }}
+              >
+                {/* Face : monogramme CM */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-emerald-400/70 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 shadow-md [backface-visibility:hidden]"
+                >
+                  <svg viewBox="0 0 40 40" className="h-9 w-9" fill="none">
+                    {/* C */}
+                    <path
+                      d="M25.5 10.5 A12 12 0 1 0 25.5 29.5"
+                      stroke="#5EEAD4"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                    />
+                    {/* M */}
+                    <path
+                      d="M15 27 V17 L21 23 L27 17 V27"
+                      stroke="white"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
 
-            {/* Name */}
-            <span className="flex flex-col">
-              <span className="whitespace-nowrap text-base font-bold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400 sm:text-lg">
-                Chayma{" "}
-                <span className="font-medium text-slate-500 dark:text-slate-300">
-                  Mighri
+                {/* Dos : photo */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 overflow-hidden rounded-full border-2 border-emerald-400 bg-slate-100 shadow-md [backface-visibility:hidden] [transform:rotateY(180deg)]"
+                >
+                  <img
+                    src="/chayma.png"
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+              </motion.span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNavigation("home")}
+              aria-label="Go to home section"
+              className="group rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+            >
+              {/* Name */}
+              <span className="flex flex-col">
+                <span className="whitespace-nowrap text-base font-bold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400 sm:text-lg">
+                  Chayma{" "}
+                  <span className="font-medium text-slate-500 dark:text-slate-300">
+                    Mighri
+                  </span>
+                </span>
+
+                <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                  Full-Stack Developer
                 </span>
               </span>
-
-              <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-                Full-Stack Developer
-              </span>
-            </span>
-          </button>
+            </button>
+          </div>
 
           {/* Desktop navigation */}
           <nav

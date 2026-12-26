@@ -2,16 +2,8 @@ import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { motion, useReducedMotion } from "motion/react";
 import Button from "../components/Button";
+import DevTerminal from "../components/DevTerminal";
 import FallingStars from "../components/FallingStars";
-
-const technologies = [
-  "React.js",
-  "Spring Boot",
-  "Node.js",
-  "PostgreSQL",
-  "MongoDB",
-  "Flutter",
-];
 
 export default function Hero() {
   const [imageError, setImageError] = useState(false);
@@ -372,7 +364,7 @@ export default function Hero() {
             {/* Profile card: no automatic vertical movement */}
             <motion.div
               className="group relative w-full
-                max-w-[340px] sm:max-w-[390px]"
+                max-w-[300px] sm:max-w-[320px]"
               whileHover={
                 shouldReduceMotion ? undefined : { scale: 1.015 }
               }
@@ -401,25 +393,30 @@ export default function Hero() {
               {/* Profile card */}
               <div
                 className="relative rounded-[1.5rem]
-                  border border-slate-200/80
-                  bg-white/90 p-3 shadow-xl
-                  shadow-slate-200/50 backdrop-blur-sm
-                  dark:border-slate-800
-                  dark:bg-slate-900/90 dark:shadow-black/20
-                  sm:rounded-[2rem] sm:p-5"
+                  bg-gradient-to-br from-emerald-400
+                  via-teal-300 to-cyan-400 p-[2px]
+                  shadow-2xl shadow-emerald-500/20
+                  dark:shadow-emerald-500/10
+                  sm:rounded-[2rem]"
               >
                 <div
-                  className="rounded-[1.2rem]
+                  className="rounded-[calc(1.5rem-2px)]
                     bg-gradient-to-br from-emerald-50
-                    via-white to-teal-50 px-3 py-5
+                    via-white to-teal-50 p-4
                     dark:from-emerald-950/40
                     dark:via-slate-900 dark:to-teal-950/40
-                    sm:rounded-[1.5rem] sm:px-6 sm:py-8"
+                    sm:rounded-[calc(2rem-2px)]"
                 >
                   {/* Profile photo */}
-                  <div
-                    className="relative mx-auto aspect-square
-                      w-full max-w-[220px] sm:max-w-[270px]"
+                  <motion.div
+                    className="relative z-20 mx-auto aspect-square
+                      w-36 cursor-zoom-in"
+                    whileHover={{ scale: 1.8 }}
+                    whileTap={{ scale: 1.8 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.3,
+                      ease: "easeOut",
+                    }}
                   >
                     {/* Pulsating glow behind the photo */}
                     <motion.div
@@ -452,25 +449,10 @@ export default function Hero() {
                         dark:bg-slate-800"
                     >
                       {!imageError ? (
-                        <motion.img
+                        <img
                           src="/chayma.png"
                           alt="Portrait of Chayma Mighri"
                           onError={() => setImageError(true)}
-                          whileHover={
-                            shouldReduceMotion
-                              ? undefined
-                              : { scale: 1.06 }
-                          }
-                          whileTap={
-                            shouldReduceMotion
-                              ? undefined
-                              : { scale: 1.09 }
-                          }
-                          transition={{
-                            type: "spring",
-                            stiffness: 300,
-                            damping: 18,
-                          }}
                           className="h-full w-full object-cover"
                           fetchPriority="high"
                         />
@@ -488,104 +470,13 @@ export default function Hero() {
                         </div>
                       )}
                     </div>
-                  </div>
+                  </motion.div>
 
-                  {/* Profile information */}
-                  <div className="mt-5 text-center sm:mt-7">
-                    <div
-                      className="inline-flex max-w-full
-                        items-center justify-center gap-2
-                        rounded-full border border-emerald-200/80
-                        bg-white/90 px-3 py-2 text-[11px]
-                        font-semibold text-emerald-700 shadow-sm
-                        dark:border-emerald-800
-                        dark:bg-slate-900/90 dark:text-emerald-400
-                        sm:px-4 sm:text-xs"
-                    >
-                      <motion.span
-                        aria-hidden="true"
-                        className="h-2 w-2 shrink-0
-                          rounded-full bg-emerald-500"
-                        animate={
-                          shouldReduceMotion
-                            ? undefined
-                            : { scale: [1, 1.2, 1] }
-                        }
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      />
+                  {/* Terminal */}
+                  <div className="mt-3 text-center">
 
-                      Available for work
-                    </div>
-
-                    <h2
-                      className="mt-4 break-words
-                        text-xl font-bold tracking-tight
-                        text-slate-900 dark:text-white
-                        sm:text-2xl"
-                    >
-                      Chayma Mighri
-                    </h2>
-
-                    <p
-                      className="mt-1 text-sm
-                        text-slate-500 dark:text-slate-400"
-                    >
-                      Full-Stack Developer
-                    </p>
-
-                    {/* Technology tags */}
-                    <div
-                      className="mt-5 flex flex-wrap
-                        justify-center gap-2"
-                    >
-                      {technologies.map((tech, index) => (
-                        <motion.span
-                          key={tech}
-                          initial={
-                            shouldReduceMotion
-                              ? false
-                              : { opacity: 0, y: 8 }
-                          }
-                          animate={{
-                            opacity: 1,
-                            y: 0,
-                          }}
-                          transition={{
-                            duration: shouldReduceMotion ? 0 : 0.3,
-                            delay: shouldReduceMotion
-                              ? 0
-                              : 0.4 + index * 0.06,
-                          }}
-                          whileHover={
-                            shouldReduceMotion
-                              ? undefined
-                              : { y: -2, scale: 1.04 }
-                          }
-                          whileTap={
-                            shouldReduceMotion
-                              ? undefined
-                              : { scale: 0.94 }
-                          }
-                          className="max-w-full rounded-full
-                            border border-slate-200/90
-                            bg-white/90 px-2.5 py-1.5
-                            text-[11px] font-medium text-slate-600
-                            transition-colors duration-200
-                            hover:border-emerald-300 hover:text-emerald-700
-                            dark:border-slate-700 dark:bg-slate-800/90
-                            dark:text-slate-300
-                            dark:hover:border-emerald-600
-                            dark:hover:text-emerald-400
-                            sm:px-3 sm:text-xs"
-                        >
-                          {tech}
-                        </motion.span>
-                      ))}
-                    </div>
+                    {/* Mini-terminal interactif */}
+                    <DevTerminal />
                   </div>
                 </div>
               </div>
