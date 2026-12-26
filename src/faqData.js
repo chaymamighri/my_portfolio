@@ -24,7 +24,7 @@ export const faq = [
   {
     question: "What projects has she worked on?",
     keywords: ["projects", "portfolio", "github", "applications", "websites", "work", "developed", "project"],
-    answer: "Her projects include InVera, a multi-platform business management solution, as well as other web and mobile applications. You can explore her projects in the portfolio and on GitHub: github.com/chaymamighr.",
+    answer: "Her projects include InVera, a multi-platform business management solution, as well as other web and mobile applications. You can explore her projects in the portfolio and on GitHub: github.com/chaymamighri.",
   },
   {
     question: "Which project is she most proud of?",
