@@ -11,6 +11,7 @@ import Skills from "./assets/sections/Skills";
 import Projects from "./assets/sections/Projects";
 import Experience from "./assets/sections/Experience";
 import Education from "./assets/sections/Education";
+import Certifications from "./assets/sections/Certifications";
 import Contact from "./assets/sections/Contact";
 import BackToTop from "./assets/components/BackToTop";
 import ChatWidget from "./ChatWidget.jsx";
@@ -69,6 +70,7 @@ export default function App() {
             <Projects />
             <Experience />
             <Education />
+            <Certifications />
             <Contact />
           </main>
 
